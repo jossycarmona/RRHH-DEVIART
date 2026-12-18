@@ -160,6 +160,20 @@
   table.datatable th:first-child, table.datatable td:first-child { text-align: left; }
   table.datatable th { color: var(--text-muted); font-weight: 600; }
   details.tbl summary { font-size: 12px; color: var(--text-muted); cursor: pointer; margin-top: 10px; }
+
+  /* ---- noticias / reformas ---- */
+  .news { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+  .news .card { display: flex; flex-direction: column; gap: 6px; }
+  .pill { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .pill.now  { background: rgba(208,59,59,0.12); color: var(--critical); }
+  .pill.soon { background: rgba(235,104,52,0.14); color: var(--series-2); }
+  .pill.ok   { background: rgba(0,99,0,0.10); color: var(--good); }
+  .pill.wait { background: var(--track); color: var(--text-secondary); }
+  .news p { font-size: 13px; color: var(--text-secondary); }
+  .news .impact { font-size: 13px; border-left: 3px solid var(--series-1); padding-left: 8px; color: var(--text-primary); }
+  .news .src { font-size: 11px; color: var(--text-muted); margin-top: auto; }
+  .news .src a { color: var(--text-muted); }
+  .news-note { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -167,7 +181,7 @@
 
 <header>
   <h1>RRHH — Panel de Dirección</h1>
-  <div class="sub">DEVIART S.A. de C.V. · Corte: 25 de agosto de 2026 · Datos agregados, sin sueldos individuales</div>
+  <div class="sub">DEVIART S.A. de C.V. · Corte: 18 de diciembre de 2026 · Datos agregados, sin sueldos individuales</div>
 </header>
 
 <!-- ============ PLANTILLA ============ -->
@@ -175,21 +189,21 @@
 <div class="grid tiles">
   <div class="tile">
     <div class="label">Personas activas</div>
-    <div class="value hero">33</div>
-    <div class="note">22 mujeres · 11 hombres</div>
+    <div class="value hero">29</div>
+    <div class="note">19 mujeres · 10 hombres</div>
   </div>
-  <div class="tile"><div class="label">UUPZ</div><div class="value">21</div><div class="note">64% de la plantilla</div></div>
-  <div class="tile"><div class="label">E-MAKERS</div><div class="value">11</div><div class="note">33% · MARROSIL: 1 (3%)</div></div>
-  <div class="tile"><div class="label">Administración</div><div class="value">16</div><div class="note">48% · sin contar fin de semana</div></div>
-  <div class="tile"><div class="label">Producción (Operación)</div><div class="value">7</div><div class="note">21% · sin contar fin de semana</div></div>
-  <div class="tile"><div class="label">Almacén</div><div class="value">4</div><div class="note">12% de la plantilla</div></div>
-  <div class="tile"><div class="label">Impresión</div><div class="value">2</div><div class="note">6% de la plantilla</div></div>
-  <div class="tile"><div class="label">Equipo fin de semana</div><div class="value">4</div><div class="note">12% de la plantilla</div></div>
+  <div class="tile"><div class="label">UUPZ</div><div class="value">17</div><div class="note">59% de la plantilla</div></div>
+  <div class="tile"><div class="label">E-MAKERS</div><div class="value">11</div><div class="note">38% · MARROSIL: 1 (3%)</div></div>
+  <div class="tile"><div class="label">Administración</div><div class="value">14</div><div class="note">48% · sin contar fin de semana</div></div>
+  <div class="tile"><div class="label">Producción (Operación)</div><div class="value">8</div><div class="note">28% · sin contar fin de semana</div></div>
+  <div class="tile"><div class="label">Almacén</div><div class="value">3</div><div class="note">10% de la plantilla</div></div>
+  <div class="tile"><div class="label">Impresión</div><div class="value">1</div><div class="note">3% de la plantilla</div></div>
+  <div class="tile"><div class="label">Equipo fin de semana</div><div class="value">3</div><div class="note">10% de la plantilla</div></div>
 </div>
 
 <div class="card" style="margin-top:12px;">
   <h3>Personas por área</h3>
-  <div class="desc">Puesto registrado en la asistencia de julio · 33 personas</div>
+  <div class="desc">Puesto en la última asistencia con puesto registrado (jul 2025); si no aparece ahí, el área de su nómina 2026 · 29 personas</div>
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:8px 36px;">
     <div class="hbars" id="barsArea1"></div>
     <div class="hbars" id="barsArea2"></div>
@@ -217,16 +231,13 @@
 <!-- ============ CONTRATOS ============ -->
 <h2 class="section">Contratos · alta en IMSS</h2>
 <div class="grid tiles">
-  <div class="tile"><div class="label">Con contrato (alta IMSS vigente)</div><div class="value">28</div><div class="note">85% de la plantilla</div></div>
-  <div class="tile"><div class="label">Aún sin contrato</div><div class="value">5</div><div class="note">En periodo de prueba de 3 meses</div></div>
+  <div class="tile"><div class="label">Con contrato (alta IMSS vigente)</div><div class="value">27</div><div class="note">93% de la plantilla</div></div>
+  <div class="tile"><div class="label">Aún sin alta en IMSS</div><div class="value">2</div><div class="note">1 temporal · 1 sin definir</div></div>
   <div class="tile" style="grid-column: span 2;">
-    <div class="label">Próximas altas programadas</div>
-    <div style="font-size:12.5px; color:var(--text-secondary); margin-top:6px; display:grid; grid-template-columns:1fr 1fr; gap:3px 16px;">
-      <span>01 sep — Manuel Ayala</span>
-      <span>11 sep — Alejandro Villaseñor</span>
-      <span>05 sep — Ivonne Fonseca</span>
-      <span>17 nov — Refugio Covarrubias (ingresó 17 ago)</span>
-      <span style="grid-column: span 2;">Por definir — Bertha Echegollen (ingresó 04 jun)</span>
+    <div class="label">Personas sin alta en IMSS</div>
+    <div style="font-size:12.5px; color:var(--text-secondary); margin-top:6px; display:grid; gap:3px;">
+      <span>Temporal desde 28 sep — César Plascencia</span>
+      <span>Sin fecha definida desde 04 jun — Bertha Echegollen</span>
     </div>
   </div>
 </div>
@@ -234,15 +245,15 @@
 <!-- ============ PERFIL ============ -->
 <h2 class="section">Perfil del equipo</h2>
 <div class="grid tiles">
-  <div class="tile"><div class="label">Edad promedio</div><div class="value">32.9 años</div><div class="note">Rango: 19 a 46 años</div></div>
-  <div class="tile"><div class="label">Antigüedad promedio</div><div class="value">2.1 años</div><div class="note">La persona más antigua: 8.4 años</div></div>
-  <div class="tile"><div class="label">Con menos de 1 año</div><div class="value">11</div><div class="note">33% de la plantilla</div></div>
-  <div class="tile"><div class="label">Con 3+ años</div><div class="value">8</div><div class="note">24% de la plantilla</div></div>
+  <div class="tile"><div class="label">Edad promedio</div><div class="value">32.8 años</div><div class="note">Rango: 19 a 46 años</div></div>
+  <div class="tile"><div class="label">Antigüedad promedio</div><div class="value">2.4 años</div><div class="note">La persona más antigua: 8.7 años</div></div>
+  <div class="tile"><div class="label">Con menos de 1 año</div><div class="value">8</div><div class="note">28% de la plantilla</div></div>
+  <div class="tile"><div class="label">Con 3+ años</div><div class="value">7</div><div class="note">24% de la plantilla</div></div>
 </div>
 <div class="grid cards-2" style="margin-top:12px;">
   <div class="card">
     <h3>Distribución por edad</h3>
-    <div class="desc">Personas por rango de edad (1 sin dato)</div>
+    <div class="desc">Personas por rango de edad</div>
     <div class="cols" id="colsEdad"></div>
     <div class="cols-x" id="xEdad"></div>
   </div>
@@ -257,15 +268,21 @@
 <!-- ============ COMPENSACIÓN ============ -->
 <h2 class="section">Compensación (solo agregados)</h2>
 <div class="grid tiles">
-  <div class="tile"><div class="label">Sueldo promedio mensual</div><div class="value">$18,574</div><div class="note">Mediana: $15,519 (33 personas)</div></div>
-  <div class="tile"><div class="label">Masa salarial mensual</div><div class="value">$612.9K</div><div class="note">Suma de ingresos mensuales</div></div>
-  <div class="tile"><div class="label">Prom. nómina quincenal</div><div class="value">$29,621</div><div class="note">10 personas</div></div>
-  <div class="tile"><div class="label">Prom. nómina semanal</div><div class="value">$15,163</div><div class="note">19 personas</div></div>
+  <div class="tile"><div class="label">Sueldo promedio mensual</div><div class="value">$19,324</div><div class="note">Mediana: $16,659 (29 personas)</div></div>
+  <div class="tile"><div class="label">Masa salarial mensual</div><div class="value">$560.4K</div><div class="note">Suma de ingresos mensuales</div></div>
+  <div class="tile"><div class="label">Prom. nómina quincenal</div><div class="value">$29,474</div><div class="note">9 personas</div></div>
+  <div class="tile"><div class="label">Prom. nómina semanal</div><div class="value">$16,014</div><div class="note">17 personas</div></div>
+</div>
+<div class="grid tiles" style="margin-top:12px;">
+  <div class="tile"><div class="label">Salario mínimo 2026</div><div class="value">$315.04</div><div class="note">Diario, zona general · $9,577 al mes (×30.4)</div></div>
+  <div class="tile"><div class="label">Salario mínimo 2027</div><div class="value">$348.12</div><div class="note">Diario, zona general · $10,583 al mes (×30.4)</div></div>
+  <div class="tile"><div class="label">Aumento 2027</div><div class="value">+$33.08</div><div class="note">Por día (+10.5%) · +$1,006 al mes</div></div>
+  <div class="tile"><div class="label">UMA 2026</div><div class="value">$117.31</div><div class="note">Diaria · $3,566.22 al mes · $42,794.64 al año (vigente desde 1-feb-2026)</div></div>
 </div>
 <div class="grid cards-2" style="margin-top:12px;">
   <div class="card">
     <h3>Sueldo promedio por departamento</h3>
-    <div class="desc">Promedio mensual del grupo, fin de semana aparte — sin datos individuales</div>
+    <div class="desc">Promedio mensual del grupo, fin de semana aparte; Impresión va con Operación (hoy tiene 1 persona) — sin datos individuales</div>
     <div class="hbars" id="barsSueldoDepto"></div>
   </div>
   <div class="card">
@@ -278,15 +295,15 @@
 <!-- ============ COSTO DE NÓMINA ============ -->
 <h2 class="section">Costo de nómina (pagos reales dispersados)</h2>
 <div class="grid tiles">
-  <div class="tile"><div class="label">Pagado 2026 (ene–ago)</div><div class="value">$7.20M</div><div class="delta up-bad">+1.9% vs mismo periodo 2025</div></div>
+  <div class="tile"><div class="label">Pagado 2026 (ene–nov)</div><div class="value">$10.10M</div><div class="delta up-bad">+4.1% vs mismo periodo 2025</div></div>
   <div class="tile"><div class="label">Pagado 2025 (año completo)</div><div class="value">$11.01M</div><div class="note">REAL + IMSS</div></div>
-  <div class="tile"><div class="label">Promedio mensual 2026</div><div class="value">$959K</div><div class="note">Meses completos (ene–jul)</div></div>
-  <div class="tile"><div class="label">Nómina IMSS 2026</div><div class="value">31.3%</div><div class="note">del total pagado en el año</div></div>
+  <div class="tile"><div class="label">Promedio mensual 2026</div><div class="value">$918K</div><div class="note">Enero a noviembre</div></div>
+  <div class="tile"><div class="label">Nómina IMSS 2026</div><div class="value">31.0%</div><div class="note">del total pagado ene–nov</div></div>
 </div>
 <div class="grid cards-2" style="margin-top:12px;">
   <div class="card">
     <h3>Nómina mensual: 2026 vs 2025</h3>
-    <div class="desc">Total dispersado por mes · agosto 2026 parcial (corte día 21)</div>
+    <div class="desc">Total dispersado por mes · 2026 con pagos hasta noviembre</div>
     <div class="chartbox"><svg id="lineChart" viewBox="0 0 640 260" width="100%" preserveAspectRatio="xMidYMid meet"></svg></div>
     <div class="legend">
       <span class="key"><span class="sw" style="background:var(--series-1)"></span>2026</span>
@@ -298,7 +315,7 @@
   </div>
   <div class="card">
     <h3>Nómina anual: REAL vs IMSS</h3>
-    <div class="desc">2026 con corte a agosto</div>
+    <div class="desc">2026 con corte a noviembre</div>
     <div class="chartbox"><svg id="stackChart" viewBox="0 0 640 260" width="100%" preserveAspectRatio="xMidYMid meet"></svg></div>
     <div class="legend">
       <span class="key"><span class="sw" style="background:var(--series-1)"></span>REAL</span>
@@ -310,15 +327,15 @@
 <!-- ============ ROTACIÓN ============ -->
 <h2 class="section">Rotación</h2>
 <div class="grid tiles">
-  <div class="tile"><div class="label">Bajas 2026 (ene–ago)</div><div class="value">15</div><div class="note">≈2 por mes en promedio</div></div>
-  <div class="tile"><div class="label">Altas 2026 (ene–ago)</div><div class="value">12</div><div class="note">Saldo neto: −3 personas</div></div>
-  <div class="tile"><div class="label">Bajas 2025</div><div class="value">40</div><div class="note">vs 46 altas en el año</div></div>
-  <div class="tile"><div class="label">Permanencia al salir</div><div class="value">3 meses</div><div class="note">Mediana · promedio: 9 meses</div></div>
+  <div class="tile"><div class="label">Bajas 2026 (al 18 dic)</div><div class="value">22</div><div class="note">≈1.9 por mes · 4 en octubre</div></div>
+  <div class="tile"><div class="label">Altas 2026 (al 18 dic)</div><div class="value">15</div><div class="note">Saldo neto: −7 personas</div></div>
+  <div class="tile"><div class="label">Bajas 2025</div><div class="value">40</div><div class="note">vs 47 altas en el año</div></div>
+  <div class="tile"><div class="label">Permanencia al salir</div><div class="value">3 meses</div><div class="note">Mediana · promedio: 10 meses</div></div>
 </div>
 <div class="grid cards-2" style="margin-top:12px;">
   <div class="card">
     <h3>Bajas por año</h3>
-    <div class="desc">2026 con corte a agosto</div>
+    <div class="desc">2026 con corte al 18 de diciembre</div>
     <div class="cols" id="colsBajas"></div>
     <div class="cols-x" id="xBajas"></div>
   </div>
@@ -326,9 +343,9 @@
     <h3>Lectura rápida</h3>
     <div class="desc">Lo que dicen los números</div>
     <ul style="margin-left:18px; font-size:13px; color:var(--text-secondary); display:grid; gap:8px;">
-      <li>La mitad de quienes se van duran <strong style="color:var(--text-primary)">3 meses o menos</strong>: el punto crítico es la selección y el arranque, no la retención de largo plazo.</li>
-      <li>En 2025 rotó más de una plantilla completa (40 bajas sobre ~33 puestos). En 2026 el ritmo bajó a 2 bajas por mes.</li>
-      <li>El 33% de la plantilla actual tiene menos de un año — el conocimiento operativo está concentrado en 8 personas con 3+ años.</li>
+      <li>La mitad de quienes se van duran <strong style="color:var(--text-primary)">alrededor de 3 meses</strong>: el punto crítico es la selección y el arranque, no la retención de largo plazo.</li>
+      <li>En 2025 rotó más de una plantilla completa (40 bajas sobre ~33 puestos). En 2026 van 22 bajas (≈1.9 por mes), con un repunte en octubre: 4 salidas.</li>
+      <li>El 28% de la plantilla actual tiene menos de un año — el conocimiento operativo está concentrado en 7 personas con 3+ años.</li>
     </ul>
   </div>
 </div>
@@ -336,19 +353,82 @@
 <!-- ============ PASIVOS ============ -->
 <h2 class="section">Pasivos laborales 2026</h2>
 <div class="grid tiles">
-  <div class="tile"><div class="label">Prima vacacional provisionada</div><div class="value">$20,097</div><div class="note">15 personas con aniversario en el año</div></div>
-  <div class="tile"><div class="label">Días de vacaciones (derecho)</div><div class="value">234</div><div class="note">Total del equipo con corte 2026</div></div>
+  <div class="tile"><div class="label">Prima vacacional provisionada</div><div class="value">$17,143</div><div class="note">13 personas activas con aniversario en el año</div></div>
+  <div class="tile"><div class="label">Días de vacaciones (derecho)</div><div class="value">200</div><div class="note">Personas activas, corte 2026</div></div>
 </div>
+
+<!-- ============ REFORMAS LABORALES ============ -->
+<h2 class="section">Reformas laborales · lo que DEVIART debe saber</h2>
+<div class="grid news">
+  <div class="card">
+    <span class="pill now">Entra 1-ene-2027</span>
+    <h3>La jornada máxima baja de 48 a 46 horas</h3>
+    <p>Reforma al art. 123 y a la LFT (DOF 1-may-2026). Baja 2 horas por año: 46 h en 2027, 44 en 2028, 42 en 2029 y 40 en 2030. No se puede bajar el sueldo ni las prestaciones por la reducción.</p>
+    <div class="impact"><strong>DEVIART:</strong> ajustar horarios del personal semanal de lunes a sábado (hoy 48 h) y firmar sus adendums. Los de oficina ya se hicieron.</div>
+    <div class="src">Fuentes: <a href="https://expansion.mx/finanzas-personales/2026/12/14/aumento-salario-reduccion-laboral-cambios-trabajo-en-2027" target="_blank">Expansión</a> · <a href="https://notilaboral.com/jornada-laboral-mexico-2026/" target="_blank">Notilaboral</a></div>
+  </div>
+  <div class="card">
+    <span class="pill now">Entra 1-ene-2027</span>
+    <h3>Horas extra: tope de 9 por semana</h3>
+    <p>Las horas extra siguen limitadas a 9 por semana en 2027 y suben a 10, 11 y 12 en 2028–2030. Las horas que se pagan triple quedan limitadas a 4 por semana.</p>
+    <div class="impact"><strong>DEVIART:</strong> revisar a quién se le pagan horas extra fijas cada semana en nómina y que no pasen del tope.</div>
+    <div class="src">Fuente: <a href="https://expansion.mx/finanzas-personales/2026/12/14/aumento-salario-reduccion-laboral-cambios-trabajo-en-2027" target="_blank">Expansión</a></div>
+  </div>
+  <div class="card">
+    <span class="pill now">Entra 1-ene-2027</span>
+    <h3>Salario mínimo 2027: $348.12 diarios (+10.5%)</h3>
+    <p>Aprobado por Conasami el 7-dic-2026 para la zona general. En la frontera norte sube a $462.91 (+5%). Quien gana solo el mínimo no tiene retención de ISR.</p>
+    <div class="impact"><strong>DEVIART:</strong> subir al mínimo el SD IMSS de quien cotiza por debajo de $348.12. Según la propuesta de sueldos 2027, son 23 personas, y el efectivo que se paga por fuera baja ≈ $19,300 al mes.</div>
+    <div class="src">Fuentes: <a href="https://expansion.mx/finanzas-personales/2026/12/14/aumento-salario-reduccion-laboral-cambios-trabajo-en-2027" target="_blank">Expansión</a> · <a href="https://www.milenio.com/negocios/salario-minimo-2027-sube-10-5-ganancia-neta" target="_blank">Milenio</a></div>
+  </div>
+  <div class="card">
+    <span class="pill now">Entra 1-ene-2027</span>
+    <h3>Sube la cuota patronal del IMSS (cesantía y vejez)</h3>
+    <p>Quinto de los ocho aumentos de la reforma de pensiones de 2020. Quien gana exactamente el mínimo se queda en 3.150%. Los demás tramos suben: de 1.01 SM a 1.50 UMA pasa de 3.676% a 3.807%, y de 4.01 UMA en adelante de 7.513% a 8.603%. La cuota obrera no cambia (1.125%).</p>
+    <div class="impact"><strong>DEVIART:</strong> el costo patronal del IMSS sube en 2027 por dos razones: el nuevo mínimo y la tasa más alta.</div>
+    <div class="src">Fuentes: <a href="https://cga-asociados.com/blogs/477" target="_blank">CGA Asociados</a> · <a href="https://calcu.mx/imss/cuotas-patronales" target="_blank">calcu.mx</a></div>
+  </div>
+  <div class="card">
+    <span class="pill soon">Obligatorio para DEVIART desde 1-ene-2030</span>
+    <h3>Registro electrónico de entradas y salidas (checador)</h3>
+    <p>La STPS publicó las reglas en el DOF el 16-dic-2026. Las fechas dependen del tamaño de la empresa: grandes (251 o más) desde 1-may-2027, medianas (51–250) desde 2029 y pequeñas (11–50) desde 2030. Las micro (1–10) y los puestos directivos con autonomía quedan exentos. El registro guarda entrada, salida, horas extra, incidencias y descansos. El trabajador puede pedir correcciones dentro de 15 días.</p>
+    <div class="impact"><strong>DEVIART:</strong> con ~30 personas es pequeña empresa, así que tiene hasta 2030. Desde 2027 ya debe respetar los límites de jornada, descansos y horas extra. La multa va de 250 a 5,000 UMA ($29,328 a $586,550).</div>
+    <div class="src">Fuentes: <a href="https://www.gob.mx/stps/prensa/establece-secretaria-del-trabajo-disposiciones-para-implementar-el-registro-electronico-de-la-jornada-laboral" target="_blank">STPS (Boletín 136/2026)</a> · <a href="https://www.rankmi.com/blog/registro-electronico-de-jornada-lo-que-dicen-las-reglas-de-la-stps-publicadas-en-el-dof" target="_blank">Rankmi</a></div>
+  </div>
+  <div class="card">
+    <span class="pill soon">Pendiente de publicar</span>
+    <h3>Subsidio al empleo 2027 y nueva UMA</h3>
+    <p>Al 10 de diciembre de 2026 no había salido en el DOF el decreto del subsidio al empleo 2027. Mientras tanto, las calculadoras usan el de 2026: hasta $535.65 al mes para sueldos de hasta $11,492.66. La UMA ($117.31) se actualiza en enero y cambia el 1 de febrero de 2027.</p>
+    <div class="impact"><strong>DEVIART:</strong> confirmar con CONTPAQi la tabla de ISR y el subsidio en la primera nómina de 2027, sobre todo en la nómina semanal.</div>
+    <div class="src">Fuentes: <a href="https://deskmanager.app/blog/tablas-isr-2027-subsidio-al-empleo.html" target="_blank">Deskmanager</a> · <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf" target="_blank">INEGI</a></div>
+  </div>
+  <div class="card">
+    <span class="pill ok">Vigente</span>
+    <h3>Ley Silla: inspecciones de la STPS desde enero 2026</h3>
+    <p>Obliga a dar sillas con respaldo a quien trabaja de pie y a permitir que se siente durante la jornada (reforma a los arts. 132, 133, 422 y 423 LFT). El plazo para adaptar el mobiliario y el reglamento interior terminó en diciembre de 2025.</p>
+    <div class="impact"><strong>DEVIART:</strong> confirmar que almacén, producción e impresión tengan sillas y que el reglamento interior ya lo diga.</div>
+    <div class="src">Fuente: <a href="https://tress.com.mx/blog/reforma-laboral-2026-que-esta-en-discusion-y-que-esta-vigente/" target="_blank">Tress</a></div>
+  </div>
+  <div class="card">
+    <span class="pill wait">En discusión, no es ley</span>
+    <h3>Aguinaldo de 30 días, prima vacacional de 50%, desconexión digital</h3>
+    <p>Son iniciativas que se discuten en el Congreso. La desconexión digital ya pasó en la Cámara de Diputados (mar-2026), pero el Senado no la ha votado. La licencia de paternidad más larga tampoco está confirmada como ley.</p>
+    <div class="impact"><strong>DEVIART:</strong> por ahora nada cambia. Si se aprueba el aguinaldo de 30 días, el pasivo de aguinaldo se duplicaría.</div>
+    <div class="src">Fuentes: <a href="https://tress.com.mx/blog/reforma-laboral-2026-que-esta-en-discusion-y-que-esta-vigente/" target="_blank">Tress</a> · <a href="https://lexlatin.com/opinion/reformas-laborales-2026-mexico-reduccion-jornada-licencias" target="_blank">LexLatin</a></div>
+  </div>
+</div>
+<div class="news-note">Revisado el 18 de diciembre de 2026. Son notas informativas con fuentes públicas: antes de aplicar un cambio, confirmarlo en el DOF o con el despacho contable/laboral.</div>
 
 <div class="footnotes">
   <strong>Fuentes y notas</strong>
   <ul>
     <li>Fuentes: BASE DE DATOS1.xlsx (activos, bajas), TOTAL NOMINA.xlsx (pagos 2022–2026), nóminas semanal/quincenal y PRIMA VACACIONAL 2026.xlsx.</li>
     <li>Por indicación de Dirección, el panel excluye a 2 colaboradores de todos los conteos de plantilla y pasivos.</li>
-    <li>En "Personas por área", 1 persona de nuevo ingreso aún sin puesto asignado se cuenta en Administración (su departamento).</li>
-    <li>"Contrato" se toma de la columna ALTA EN IMSS de la base: fecha ya cumplida = contratado; fecha futura = alta programada al cumplir 3 meses de prueba.</li>
+    <li>"Personas por área": las hojas de asistencia de la base son del ciclo sep 2024–jul 2025, por eso el puesto se toma de la de julio 2025; quien no aparece ahí toma el área de su nómina 2026, y 1 persona sin puesto ni nómina se cuenta en Administración (su departamento).</li>
+    <li>En sueldos promedio, Impresión se agrupa con Operación porque hoy tiene una sola persona.</li>
+    <li>"Contrato" se toma de la columna ALTA EN IMSS de la base: fecha ya cumplida = contratado; fecha futura = alta programada al cumplir 3 meses de prueba; "TEMPORAL" o "-" = sin alta.</li>
     <li>El equipo de fin de semana (3 personas, por tipo de nómina) se cuenta como grupo propio: NO está incluido en Producción ni en Administración.</li>
-    <li>Agosto 2026 refleja lo dispersado al día 21; el mes cerrará más alto. Un pago de julio capturado con año "2027" en TOTAL NOMINA quedó fuera del cálculo.</li>
+    <li>Nómina 2026 con pagos de enero a noviembre (diciembre aún incompleto) capturados en TOTAL NOMINA al 15 de diciembre. Un pago de julio capturado con año "2027" sigue fuera del cálculo.</li>
     <li>Este panel solo muestra promedios y totales por grupo; ningún dato salarial individual.</li>
   </ul>
 </div>
@@ -397,45 +477,41 @@
 
   hbars('barsArea1', [
     {k:'Empaque', v:5, extra:'sin equipo fin de semana'},
-    {k:'Administración', v:5, extra:'incluye 1 de nuevo ingreso sin puesto asignado'},
-    {k:'Fin de semana', v:4},
-    {k:'Producción', v:3},
-    {k:'Impresión', v:3},
+    {k:'Producción', v:4},
+    {k:'Administración', v:5, extra:'incluye 1 persona sin puesto ni nómina registrada'},
+    {k:'Fin de semana', v:3},
     {k:'Calidad', v:2},
+    {k:'Impresión', v:2},
     {k:'Almacén', v:1},
-    {k:'Logística', v:1},
-    {k:'Chofer', v:1}
+    {k:'Logística', v:1}
   ], null, 5);
   hbars('barsArea2', [
     {k:'Ventas', v:1},
     {k:'MKT', v:1},
-    {k:'ATC', v:1},
-    {k:'Sistemas', v:1},
     {k:'Plataformas', v:1},
     {k:'Auxiliar contable', v:1},
     {k:'Asistente', v:1},
-    {k:'Becario', v:1}
+    {k:'Becario', v:1, extra:'puesto de la asistencia jul 2025; en nómina figura en Administración'}
   ], null, 5);
 
   hbars('barsOficina', [
-    {k:'UUPZ', v:21}, {k:'E-MAKERS', v:11}, {k:'MARROSIL', v:1}
+    {k:'UUPZ', v:17}, {k:'E-MAKERS', v:11}, {k:'MARROSIL', v:1}
   ]);
   hbars('barsDepto', [
-    {k:'Administración', v:16}, {k:'Operación', v:7}, {k:'Almacén', v:4}, {k:'Fin de semana', v:4}, {k:'Impresión', v:2}
+    {k:'Administración', v:14}, {k:'Operación', v:8}, {k:'Almacén', v:3}, {k:'Fin de semana', v:3}, {k:'Impresión', v:1}
   ]);
   hbars('barsNomina', [
-    {k:'Semanal', v:19}, {k:'Quincenal', v:10}, {k:'Fin de semana', v:4}
+    {k:'Semanal', v:17}, {k:'Quincenal', v:9}, {k:'Fin de semana', v:3}
   ]);
   hbars('barsSueldoDepto', [
-    {k:'Administración', v:25029, extra:'16 personas, sin fin de semana'},
-    {k:'Impresión', v:16410, extra:'2 personas'},
-    {k:'Almacén', v:14569, extra:'4 personas'},
-    {k:'Operación', v:13250, extra:'7 personas, sin fin de semana'}
+    {k:'Administración', v:25973, extra:'14 personas, sin fin de semana'},
+    {k:'Almacén', v:14777, extra:'3 personas'},
+    {k:'Operación e Impresión', v:14394, extra:'9 personas, sin fin de semana'}
   ], fmt);
   hbars('barsSueldoTipo', [
-    {k:'Quincenal', v:29621, extra:'10 personas'},
-    {k:'Semanal', v:15163, extra:'19 personas'},
-    {k:'Fin de semana', v:7159, extra:'4 personas'}
+    {k:'Quincenal', v:29474, extra:'9 personas'},
+    {k:'Semanal', v:16014, extra:'17 personas'},
+    {k:'Fin de semana', v:7630, extra:'3 personas'}
   ], fmt);
 
   /* ---------- columnas (distribuciones) ---------- */
@@ -451,13 +527,13 @@
   }
 
   cols('colsEdad', 'xEdad', [
-    {k:'<25', v:7}, {k:'25–29', v:3}, {k:'30–34', v:11}, {k:'35–39', v:4}, {k:'40–44', v:6}, {k:'45+', v:2}
+    {k:'<25', v:6}, {k:'25–29', v:3}, {k:'30–34', v:10}, {k:'35–39', v:4}, {k:'40–44', v:3}, {k:'45+', v:3}
   ]);
   cols('colsAntig', 'xAntig', [
-    {k:'<1 año', v:11}, {k:'1–3', v:14}, {k:'3–5', v:4}, {k:'5–8', v:3}, {k:'8+', v:1}
+    {k:'<1 año', v:8}, {k:'1–3', v:14}, {k:'3–5', v:2}, {k:'5–8', v:4}, {k:'8+', v:1}
   ]);
   cols('colsBajas', 'xBajas', [
-    {k:'2024', v:9, unit:'bajas'}, {k:'2025', v:40, unit:'bajas'}, {k:'2026*', v:15, unit:'bajas (a agosto)'}
+    {k:'2024', v:9, unit:'bajas'}, {k:'2025', v:40, unit:'bajas'}, {k:'2026*', v:22, unit:'bajas (al 18 dic)'}
   ]);
 
   /* ---------- línea: nómina mensual 2026 vs 2025 ---------- */
@@ -465,7 +541,7 @@
     const svg = document.getElementById('lineChart');
     const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
     const y2025 = [741106,683893,822394,750163,1320684,841093,952597,952586,751580,943844,949210,1301589];
-    const y2026 = [1090715,801284,878928,767646,1342503,842193,987905,488162];
+    const y2026 = [1090715,801284,878928,767646,1342503,842193,987905,794330,852703,974080,771019];
     const W=640, H=260, mL=52, mR=44, mT=14, mB=28;
     const iw = W-mL-mR, ih = H-mT-mB;
     const yMax = 1500000;
@@ -510,7 +586,7 @@
       let html = '<div class="t-title">' + meses[i] + '</div>';
       if (i < y2026.length){
         dotA.setAttribute('cx',x(i)); dotA.setAttribute('cy',y(y2026[i])); dotA.setAttribute('visibility','visible');
-        html += '<div class="t-row"><span class="sw" style="background:var(--series-1)"></span>2026: ' + fmt(y2026[i]) + (i===7?' (parcial)':'') + '</div>';
+        html += '<div class="t-row"><span class="sw" style="background:var(--series-1)"></span>2026: ' + fmt(y2026[i]) + '</div>';
       } else dotA.setAttribute('visibility','hidden');
       dotB.setAttribute('cx',x(i)); dotB.setAttribute('cy',y(y2025[i])); dotB.setAttribute('visibility','visible');
       html += '<div class="t-row"><span class="sw" style="background:var(--series-prev)"></span>2025: ' + fmt(y2025[i]) + '</div>';
@@ -526,7 +602,7 @@
     const tbl = document.getElementById('tblMensual');
     tbl.innerHTML = '<tr><th>Mes</th><th>2025</th><th>2026</th></tr>' +
       meses.map((m,i) => '<tr><td>' + m + '</td><td>' + fmt(y2025[i]) + '</td><td>' +
-        (i < y2026.length ? fmt(y2026[i]) + (i===7?' *':'') : '—') + '</td></tr>').join('');
+        (i < y2026.length ? fmt(y2026[i]) : '—') + '</td></tr>').join('');
   })();
 
   /* ---------- columnas apiladas: REAL vs IMSS ---------- */
@@ -537,7 +613,7 @@
       {k:'2023', real:6270698, imss:2235833},
       {k:'2024', real:6999522, imss:2383325},
       {k:'2025', real:8191503, imss:2819238},
-      {k:'2026*', real:4946964, imss:2252372}
+      {k:'2026*', real:6973523, imss:3129783}
     ];
     const W=640, H=260, mL=52, mR=16, mT=14, mB=28;
     const iw = W-mL-mR, ih = H-mT-mB;
@@ -559,7 +635,7 @@
     data.forEach((d,i) => {
       const cx = mL + slot*i + slot/2;
       const total = d.real + d.imss;
-      const tipTxt = '<div class="t-title">' + d.k.replace('*',' (a julio)') + ' — ' + fmtK(total) + '</div>' +
+      const tipTxt = '<div class="t-title">' + d.k.replace('*',' (ene–nov)') + ' — ' + fmtK(total) + '</div>' +
         '<div class="t-row"><span class="sw" style="background:var(--series-1)"></span>REAL: ' + fmt(d.real) + '</div>' +
         '<div class="t-row"><span class="sw" style="background:var(--series-2)"></span>IMSS: ' + fmt(d.imss) + '</div>';
       // segmento REAL (base, esquinas cuadradas en baseline)
