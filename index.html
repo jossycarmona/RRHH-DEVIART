@@ -195,9 +195,9 @@
   <div class="tile"><div class="label">UUPZ</div><div class="value">17</div><div class="note">59% de la plantilla</div></div>
   <div class="tile"><div class="label">E-MAKERS</div><div class="value">12</div><div class="note">41% de la plantilla</div></div>
   <div class="tile"><div class="label">Administración</div><div class="value">14</div><div class="note">48% · sin contar fin de semana</div></div>
-  <div class="tile"><div class="label">Producción (Operación)</div><div class="value">8</div><div class="note">28% · sin contar fin de semana</div></div>
+  <div class="tile"><div class="label">Producción (Operación)</div><div class="value">7</div><div class="note">24% · sin contar fin de semana</div></div>
   <div class="tile"><div class="label">Almacén</div><div class="value">3</div><div class="note">10% de la plantilla</div></div>
-  <div class="tile"><div class="label">Impresión</div><div class="value">1</div><div class="note">3% de la plantilla</div></div>
+  <div class="tile"><div class="label">Impresión</div><div class="value">2</div><div class="note">7% de la plantilla</div></div>
   <div class="tile"><div class="label">Equipo fin de semana</div><div class="value">3</div><div class="note">10% de la plantilla</div></div>
 </div>
 
@@ -295,7 +295,7 @@
 <div class="grid cards-2" style="margin-top:12px;">
   <div class="card">
     <h3>Sueldo promedio por departamento</h3>
-    <div class="desc">Promedio mensual del grupo, fin de semana aparte; Impresión va con Operación (hoy tiene 1 persona) — sin datos individuales</div>
+    <div class="desc">Promedio mensual del grupo, fin de semana aparte; Impresión va con Operación (hoy tiene 2 personas) — sin datos individuales</div>
     <div class="hbars" id="barsSueldoDepto"></div>
   </div>
   <div class="card">
@@ -431,7 +431,7 @@
     <li>Fuentes: BASE DE DATOS1.xlsx (activos, bajas), TOTAL NOMINA.xlsx (pagos 2022–2026) y nóminas semanal/quincenal.</li>
     <li>Por indicación de Dirección, el panel excluye a 2 colaboradores de todos los conteos de plantilla.</li>
     <li>"Personas por área": se toma de la columna DEPARTAMENTO de la hoja ACTIVOS; quien tiene nómina de fin de semana se cuenta en Fin de semana aunque su departamento diga otro.</li>
-    <li>En sueldos promedio, Impresión se agrupa con Operación porque hoy tiene una sola persona.</li>
+    <li>En sueldos promedio, Impresión se agrupa con Operación porque hoy tiene solo 2 personas (para no exponer sueldos individuales).</li>
     <li>"Contrato" se toma de la columna ALTA EN IMSS de la base: fecha ya cumplida = contratado; fecha futura = alta programada al cumplir 3 meses de prueba; "TEMPORAL" o "-" = sin alta.</li>
     <li>El equipo de fin de semana (3 personas, por tipo de nómina) se cuenta como grupo propio: NO está incluido en Producción ni en Administración.</li>
     <li>Nómina 2026 con pagos de enero a noviembre (diciembre aún incompleto) capturados en TOTAL NOMINA al 15 de diciembre. Un pago de julio capturado con año "2027" sigue fuera del cálculo.</li>
@@ -483,10 +483,10 @@
 
   hbars('barsArea1', [
     {k:'Administración', v:14},
-    {k:'Operación', v:8, extra:'producción, sin fin de semana'},
+    {k:'Operación', v:7, extra:'producción, sin fin de semana'},
     {k:'Almacén', v:3},
     {k:'Fin de semana', v:3, extra:'2 con departamento FIN DE SEMANA + 1 de Operación con nómina de fin de semana'},
-    {k:'Impresión', v:1}
+    {k:'Impresión', v:2}
   ]);
   hbars('barsOficina', [
     {k:'UUPZ', v:17}, {k:'E-MAKERS', v:12}
