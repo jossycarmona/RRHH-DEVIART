@@ -203,23 +203,15 @@
 
 <div class="card" style="margin-top:12px;">
   <h3>Personas por área</h3>
-  <div class="desc">Puesto en la última asistencia con puesto registrado (jul 2025); si no aparece ahí, el área de su nómina 2026 · 29 personas</div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:8px 36px;">
-    <div class="hbars" id="barsArea1"></div>
-    <div class="hbars" id="barsArea2"></div>
-  </div>
+  <div class="desc">Columna DEPARTAMENTO de BASE DE DATOS1 (hoja ACTIVOS) · el equipo de fin de semana va aparte · 29 personas</div>
+  <div class="hbars" id="barsArea1"></div>
 </div>
 
-<div class="grid cards-3" style="margin-top:12px;">
+<div class="grid cards-2" style="margin-top:12px;">
   <div class="card">
     <h3>Plantilla por oficina</h3>
     <div class="desc">Según base de datos de RRHH</div>
     <div class="hbars" id="barsOficina"></div>
-  </div>
-  <div class="card">
-    <h3>Plantilla por departamento</h3>
-    <div class="desc">Operación = producción · fin de semana separado</div>
-    <div class="hbars" id="barsDepto"></div>
   </div>
   <div class="card">
     <h3>Plantilla por tipo de nómina</h3>
@@ -438,7 +430,7 @@
   <ul>
     <li>Fuentes: BASE DE DATOS1.xlsx (activos, bajas), TOTAL NOMINA.xlsx (pagos 2022–2026) y nóminas semanal/quincenal.</li>
     <li>Por indicación de Dirección, el panel excluye a 2 colaboradores de todos los conteos de plantilla.</li>
-    <li>"Personas por área": las hojas de asistencia de la base son del ciclo sep 2024–jul 2025, por eso el puesto se toma de la de julio 2025; quien no aparece ahí toma el área de su nómina 2026, y 1 persona sin puesto ni nómina se cuenta en Administración (su departamento).</li>
+    <li>"Personas por área": se toma de la columna DEPARTAMENTO de la hoja ACTIVOS; quien tiene nómina de fin de semana se cuenta en Fin de semana aunque su departamento diga otro.</li>
     <li>En sueldos promedio, Impresión se agrupa con Operación porque hoy tiene una sola persona.</li>
     <li>"Contrato" se toma de la columna ALTA EN IMSS de la base: fecha ya cumplida = contratado; fecha futura = alta programada al cumplir 3 meses de prueba; "TEMPORAL" o "-" = sin alta.</li>
     <li>El equipo de fin de semana (3 personas, por tipo de nómina) se cuenta como grupo propio: NO está incluido en Producción ni en Administración.</li>
@@ -490,29 +482,14 @@
   }
 
   hbars('barsArea1', [
-    {k:'Empaque', v:5, extra:'sin equipo fin de semana'},
-    {k:'Producción', v:4},
-    {k:'Administración', v:5, extra:'incluye 1 persona sin puesto ni nómina registrada'},
-    {k:'Fin de semana', v:3},
-    {k:'Calidad', v:2},
-    {k:'Impresión', v:2},
-    {k:'Almacén', v:1},
-    {k:'Logística', v:1}
-  ], null, 5);
-  hbars('barsArea2', [
-    {k:'Ventas', v:1},
-    {k:'MKT', v:1},
-    {k:'Plataformas', v:1},
-    {k:'Auxiliar contable', v:1},
-    {k:'Asistente', v:1},
-    {k:'Becario', v:1, extra:'puesto de la asistencia jul 2025; en nómina figura en Administración'}
-  ], null, 5);
-
+    {k:'Administración', v:14},
+    {k:'Operación', v:8, extra:'producción, sin fin de semana'},
+    {k:'Almacén', v:3},
+    {k:'Fin de semana', v:3, extra:'2 con departamento FIN DE SEMANA + 1 de Operación con nómina de fin de semana'},
+    {k:'Impresión', v:1}
+  ]);
   hbars('barsOficina', [
     {k:'UUPZ', v:17}, {k:'E-MAKERS', v:12}
-  ]);
-  hbars('barsDepto', [
-    {k:'Administración', v:14}, {k:'Operación', v:8}, {k:'Almacén', v:3}, {k:'Fin de semana', v:3}, {k:'Impresión', v:1}
   ]);
   hbars('barsNomina', [
     {k:'Semanal', v:17}, {k:'Quincenal', v:9}, {k:'Fin de semana', v:3}
