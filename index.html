@@ -185,11 +185,15 @@
   .mc-g .d.e { background:none; }
   .mc-g .d.vac { background:var(--series-1); color:#fff; font-weight:700; cursor:help; }
   .mc-g .d.obl { background:var(--critical); color:#fff; font-weight:700; cursor:help; }
+  .topnav { display:flex; gap:8px; margin-bottom:14px; }
+  .btn { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.04em; padding:7px 14px; border-radius:8px; border:1px solid var(--border); background:var(--surface-1); color:var(--text-primary); text-decoration:none; }
+  .btn:hover { border-color:var(--series-1); }
+  .btn.on { background:var(--series-1); color:#fff; border-color:var(--series-1); }
 </style>
 </head>
 <body>
 <div class="wrap">
-
+<div class="topnav"><a class="btn on" href="index.html">PANEL RRHH</a><a class="btn" href="vacaciones.html">VACACIONES</a></div>
 <header>
   <h1>RRHH — Panel de Dirección</h1>
   <div class="sub">DEVIART S.A. de C.V. · Corte: 18 de diciembre de 2026 · Datos agregados, sin sueldos individuales</div>
